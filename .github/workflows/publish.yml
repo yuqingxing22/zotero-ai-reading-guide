@@ -1,0 +1,103 @@
+name: Publish Zotero plugin
+
+on:
+  push:
+    branches: [main]
+    paths: ['v*/updates.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-zotero-guide
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'yuqingxing22/zotero-ai-reading-guide'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify the release files
+        id: package
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          feeds = [path for path in Path('.').glob('v*/updates.json') if re.fullmatch(r'v\d+\.\d+\.\d+', path.parent.name)]
+          def version_key(path):
+              return tuple(map(int, path.parent.name[1:].split('.')))
+          feed = max(feeds, key=version_key)
+          tag = feed.parent.name
+          version = tag[1:]
+          archive = feed.with_name(f'AI-Reading-Guide-{version}.xpi')
+          repo = 'https://github.com/' + os.environ['GITHUB_REPOSITORY']
+          addon_id = 'reading-guide@literature-workbench.local'
+          with ZipFile(archive) as plugin:
+              assert plugin.testzip() is None
+              manifest = json.loads(plugin.read('manifest.json'))
+          settings = manifest['applications']['zotero']
+          assert manifest['version'] == version and settings['id'] == addon_id
+          assert settings['update_url'] == f'{repo}/releases/latest/download/updates.json'
+          updates = json.loads(feed.read_bytes())['addons'][addon_id]['updates']
+          [update] = [entry for entry in updates if entry['version'] == version]
+          assert update['update_link'] == f'{repo}/releases/download/{tag}/{archive.name}'
+          assert update['update_hash'] == 'sha256:' + hashlib.sha256(archive.read_bytes()).hexdigest()
+          for key in ('strict_min_version', 'strict_max_version'):
+              assert update['applications']['zotero'][key] == settings[key]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('tag=' + tag, 'archive=' + archive.name, sep='\n', file=output)
+
+      - name: Publish the verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.package.outputs.tag }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --json id >/dev/null 2>&1; then
+            cat > "$RUNNER_TEMP/guide-notes.md" <<EOF
+          Download **$ARCHIVE** and install it through **Zotero 10.x → Tools → Plugins → Install Plugin From File…**. Local builds through 1.4.0 need one manual upgrade. Later versions are available through **Check for Updates**.
+
+          请下载 **$ARCHIVE**，在 Zotero 10.x「工具 → 插件 → 从文件安装插件」中安装。1.4.0 及更早本机版需手动升级一次，之后可在 Zotero 中检查更新。
+          EOF
+            gh release create "$TAG" --draft --target "$GITHUB_SHA" \
+              --title "AI Reading Guide ${TAG#v}" --notes-file "$RUNNER_TEMP/guide-notes.md"
+          fi
+          if [[ $(gh release view "$TAG" --json isDraft --jq '.isDraft') == true ]]; then
+            mkdir -p "$RUNNER_TEMP/guide-assets"
+            for asset in "$ARCHIVE" updates.json; do
+              if gh release view "$TAG" --json assets | jq -e --arg asset "$asset" 'any(.assets[]; .name == $asset)' >/dev/null; then
+                gh release download "$TAG" --pattern "$asset" --dir "$RUNNER_TEMP/guide-assets"
+                cmp "$RUNNER_TEMP/guide-assets/$asset" "$TAG/$asset"
+              else
+                gh release upload "$TAG" "$TAG/$asset"
+              fi
+            done
+            gh release edit "$TAG" --draft=false --latest
+          fi
+
+      - name: Verify the public Zotero update and download
+        env:
+          TAG: ${{ steps.package.outputs.tag }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/$GITHUB_REPOSITORY/releases"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            "$url/latest/download/updates.json" -o "$RUNNER_TEMP/public-updates.json"
+          cmp "$TAG/updates.json" "$RUNNER_TEMP/public-updates.json"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            "$url/download/$TAG/$ARCHIVE" -o "$RUNNER_TEMP/public-guide.xpi"
+          cmp "$TAG/$ARCHIVE" "$RUNNER_TEMP/public-guide.xpi"
