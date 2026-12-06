@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "reading-guide@literature-workbench.local": {
+      "updates": [
+        {
+          "version": "1.6.0",
+          "update_link": "https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/download/v1.6.0/Paper-Guide-1.6.0.xpi",
+          "update_hash": "sha256:8fd48773cacc6300f70ae37c320f54cb286ad9ce72f2b2d0c406f0b4f9852885",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "10.0",
+              "strict_max_version": "10.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

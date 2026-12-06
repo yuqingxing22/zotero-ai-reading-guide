@@ -1,33 +1,45 @@
-# <img src="paper-guide.svg" alt="" width="36" height="36"> Paper Guide for Zotero
+# <img src="paper-guide.svg" alt="" width="34" height="34"> Paper Guide · 论文导读
 
-Generate a reading guide beside any supported local PDF in Zotero 10.x. Read explanations in English or Simplified Chinese while keeping the paper’s names for theories, variables, methods, and measures. Each glossary term and quoted passage links to the PDF page where the plugin verified it.
+Paper Guide is a standalone PDF reading guide for Zotero 10. Select a provider and model in Zotero, generate an English or Simplified Chinese guide, and jump from each glossary term or quoted passage to its verified PDF page.
 
-## Install and generate
+论文导读是 Zotero 10 的独立插件。可在设置中选择服务商和 API 模型，在 PDF 旁生成中文或英文导读。正文保留论文中理论、变量、量表的原名和缩写，术语和短引文会按引用页核对。
 
-1. Download the XPI from the [latest release](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest). In Zotero, open **Tools → Plugins**, open the gear menu, and choose **Install Plugin From File…**.
-2. Open a local PDF, select the red bookmark in the right sidebar, and choose **Generate guide**. Select **English** or **简体中文** and the physical PDF pages to use. Open **Preview what will be sent** to read the selected text and instructions.
-3. Enter your OpenAI API key and choose **Send and generate**. Only this action sends the selected text to OpenAI. The request uses your API account and its usage charges. You can enter a key for one request or save it in Zotero’s credential store under **Settings → Paper Guide**.
+## 开始使用
 
-The interface follows your system’s language preferences. The default guide language is configurable, and you can override it for each request. Chinese and English guides are stored separately on this device. A successful replacement updates only the selected language for that PDF. The reader supports local PDF files up to 100 MiB with extractable text. Run OCR first for image-only scans.
+1. 下载最新版 XPI。在 Zotero 的「工具 → 插件」中打开齿轮菜单，选择「从文件安装插件」。已安装 1.4.1 或更高公开版本可直接检查更新。[GitHub Releases](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)
+2. 打开「设置 → 论文导读 → AI 服务商与模型」。选择服务商、API 模型，以及该服务需要的地域或工作空间。密钥可保存在 Zotero 凭据管理器，也可在 PDF 右栏仅输入一次。各账户的密钥单独保存。
+3. 打开有文字层的本机 PDF，点击右侧朱红书签 →「生成导读」。选语言和物理页码，展开预览，确认服务商和模型，再点「发送并生成」。该操作会把所选文字发给你选择的服务商，费用计入你的 API 账户。OpenRouter 按所选模型将请求路由到模型托管方。
 
-To view an existing Reading Cat (Literature Workbench) guide or edit its Markdown overview offline, connect its `library` folder in **Settings → Paper Guide**. Reading Cat picks up saved overview edits the next time it opens.
+界面跟随系统语言。导读语言可逐篇更改，同一 PDF 的中英文版在本机分别保存。升级后仍可打开 1.5.0 在 Zotero 中生成的导读，也会沿用原先为 OpenAI 保存的密钥。支持最大 100 MiB 的本机 PDF；图片扫描件需先做 OCR。
 
-Release builds from 1.4.1 onward support **Tools → Plugins → Check for Updates** and Zotero’s automatic updates. For an older local build, install a release XPI once.
+## Getting started
 
-## 论文导读
+1. Install the XPI using **Tools → Plugins → Install Plugin From File…** or use **Check for Updates** if you have a public release from 1.4.1 onward. [Latest release](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)
+2. Under **Settings → Paper Guide → AI provider and model**, select your service, region if shown, and an API model. You can store a key for that account in Zotero’s credential store or supply a one-time key in the PDF reader.
+3. Open a local, text-based PDF and select the red bookmark → **Generate guide**. Choose English or Simplified Chinese and the range of physical PDF pages. Preview the selected text and instructions, then choose **Send and generate** to use your API account. OpenRouter routes requests to a host for your selected model.
 
-在 Zotero 10.x 的 PDF 旁直接生成中文或英文导读。解释使用你选择的语言，理论、构念、变量、量表及方法沿用论文原词。导读中的术语与短引文会在所引页核对，点击页码可回到原文。
+The interface follows the operating system’s language preferences. Each PDF can have both language versions saved on this device. Native 1.5.0 guides and the existing OpenAI credential work after upgrading.
 
-1. 从[最新发布页](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)下载 XPI。在 Zotero 的「工具 → 插件」中打开齿轮菜单，选择「从文件安装插件」。
-2. 打开本机 PDF，点击右侧朱红书签 →「生成导读」。选择「简体中文」或「English」及 PDF 起止页码，展开「查看将发送的内容」可预览原文和生成指令。
-3. 输入自己的 OpenAI API 密钥，点击「发送并生成」。只有这一步会将所选页文字发送给 OpenAI，费用计入你的 API 账户。可以在右栏输入仅本次使用的密钥，也可以在「设置 → 论文导读」保存到 Zotero 凭据管理器。
+## API 模型 / Model catalog
 
-插件按钮、设置和提示跟随系统语言。默认导读语言可在设置中更改，每次生成时也可单独选择。同一份 PDF 的两种语言版本分别保存在本机；重新生成只会更新所选语言。支持有文字层、大小不超过 100 MiB 的本机 PDF。纯图片扫描件请先做 OCR。
+以下是 1.6.0 内置的文本模型。实际可用范围由服务商、API 账户和地域决定。模型菜单支持自定义 ID。对提供目录接口的服务商，点击「刷新 API 模型列表」可读取最新列表，此操作只请求模型元数据。阿里云百炼需要所选地域的工作空间 ID。豆包也可以填写方舟控制台提供的推理接入点 ID。
 
-若要一并查看 Reading Cat 已有导读及编辑个人 Markdown 概览，可在「设置 → 论文导读」中选择其 `library` 目录。下次打开 Reading Cat 时会同步概览编辑。
+Included text models are listed below. Access depends on your API account and region. Choose **Enter a model ID…** for an additional model. Where supported, **Refresh API model list** retrieves the provider’s catalog without sending PDF text. Alibaba Cloud requires your regional workspace ID. Volcengine also accepts an inference endpoint ID.
 
-1.4.1 及以后的公开版本可以直接在 Zotero 中检查更新。1.4.0 及更早的本机版需手动安装一次公开版。
+| 服务商 / Provider | 内置 API 模型 ID / Included model IDs | 官方目录 / Catalog |
+| --- | --- | --- |
+| OpenAI | `gpt-5.4-mini`, `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6-luna`, `gpt-5.4` | [Docs](https://developers.openai.com/api/docs/models) |
+| Anthropic · Claude | `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5-5`, `claude-fable-5-2` | [Docs](https://platform.claude.com/docs/en/models/overview) |
+| Google · Gemini | `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`, `gemini-3.8-flash` | [Docs](https://ai.google.dev/gemini-api/docs/models) |
+| DeepSeek | `deepseek-flash`, `deepseek-v4-pro` | [Docs](https://api-docs.deepseek.com/quick_start/pricing/) |
+| 阿里云百炼 · 通义千问 | `qwen3.8-flash`, `qwen3.7-plus`, `qwen4-max` | [Docs](https://www.alibabacloud.com/help/en/model-studio/models) |
+| 月之暗面 · Kimi | `kimi-k3.1-pro`, `kimi-k3.1-pro-highspeed`, `kimi-k3` | [Docs](https://platform.kimi.ai/docs/get-your-api-key) |
+| 智谱 · GLM | `glm-5.3-flash`, `glm-5.4`, `glm-5.3`, `glm-5.3-flashx` | [Docs](https://docs.z.ai/guides/overview/pricing) |
+| 火山方舟 · 豆包 | `doubao-seed-2-1-lite-260915`, `doubao-seed-2-1-pro-260915`, `doubao-seed-2-1-turbo-260628` | [Docs](https://console.volcengine.com/ark/region:cn-beijing/docs/model-list) |
+| xAI · Grok | `grok-4.7`, `grok-4.3`, `grok-4.20-0309-non-reasoning` | [Docs](https://docs.x.ai/developers/models) |
+| Mistral AI | `mistral-small-latest`, `mistral-large-4-0` | [Docs](https://docs.mistral.ai/models) |
+| OpenRouter | `meta-llama/llama-3.3-70b-instruct`, `openai/gpt-oss-120b` | [Docs](https://openrouter.ai/models) |
 
 ## Rights
 
-Original plugin code and artwork © 2026 Literature Workbench contributors. See `COPYRIGHT.txt` and `THIRD_PARTY_NOTICES.txt` inside the installation package.
+See `COPYRIGHT.txt` and `THIRD_PARTY_NOTICES.txt` inside the installation package.
