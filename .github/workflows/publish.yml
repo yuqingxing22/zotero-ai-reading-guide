@@ -39,7 +39,7 @@ jobs:
           feed = max(feeds, key=version_key)
           tag = feed.parent.name
           version = tag[1:]
-          archive = feed.with_name(f'AI-Reading-Guide-{version}.xpi')
+          [archive] = sorted(feed.parent.glob('*.xpi'))
           repo = 'https://github.com/' + os.environ['GITHUB_REPOSITORY']
           addon_id = 'reading-guide@literature-workbench.local'
           with ZipFile(archive) as plugin:
@@ -67,12 +67,12 @@ jobs:
           set -euo pipefail
           if ! gh release view "$TAG" --json id >/dev/null 2>&1; then
             cat > "$RUNNER_TEMP/guide-notes.md" <<EOF
-          Download **$ARCHIVE** and install it through **Zotero 10.x → Tools → Plugins → Install Plugin From File…**. Local builds through 1.4.0 need one manual upgrade. Later versions are available through **Check for Updates**.
+          Download **$ARCHIVE** to install Paper Guide in **Zotero 10.x → Tools → Plugins → Install Plugin From File…**. If you use version 1.4.1 or later, choose **Check for Updates** in Zotero to keep your existing setup.
 
-          请下载 **$ARCHIVE**，在 Zotero 10.x「工具 → 插件 → 从文件安装插件」中安装。1.4.0 及更早本机版需手动升级一次，之后可在 Zotero 中检查更新。
+          初次安装「论文导读」请下载 **$ARCHIVE**，在 Zotero 10.x 的「工具 → 插件 → 从文件安装插件」中打开。如果你使用的是 1.4.1 或更高版本，点「检查更新」即可升级并沿用原有设置。
           EOF
             gh release create "$TAG" --draft --target "$GITHUB_SHA" \
-              --title "AI Reading Guide ${TAG#v}" --notes-file "$RUNNER_TEMP/guide-notes.md"
+              --title "Paper Guide ${TAG#v}" --notes-file "$RUNNER_TEMP/guide-notes.md"
           fi
           if [[ $(gh release view "$TAG" --json isDraft --jq '.isDraft') == true ]]; then
             mkdir -p "$RUNNER_TEMP/guide-assets"
