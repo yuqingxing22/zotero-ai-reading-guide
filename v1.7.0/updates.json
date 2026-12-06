@@ -5,7 +5,7 @@
         {
           "version": "1.7.0",
           "update_link": "https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/download/v1.7.0/Paper-Guide-1.7.0.xpi",
-          "update_hash": "sha256:1b7eb8ab753e82695da5cf6993742ebf5311e0258a1c72c3cadada9c103fd5d0",
+          "update_hash": "sha256:01342025516a00fd4ca6bfbeaf42943f2d9eb2a9925ac33a3267d23f06017a7d",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",
