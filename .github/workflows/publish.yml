@@ -71,6 +71,9 @@ jobs:
 
           初次安装「论文导读」请下载 **$ARCHIVE**，在 Zotero 10.x 的「工具 → 插件 → 从文件安装插件」中打开。如果你使用的是 1.4.1 或更高版本，点「检查更新」即可升级并沿用原有设置。
           EOF
+            if [[ -f "$TAG/notes.md" ]]; then
+              cp "$TAG/notes.md" "$RUNNER_TEMP/guide-notes.md"
+            fi
             gh release create "$TAG" --draft --target "$GITHUB_SHA" \
               --title "Paper Guide ${TAG#v}" --notes-file "$RUNNER_TEMP/guide-notes.md"
           fi
