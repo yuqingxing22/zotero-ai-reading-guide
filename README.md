@@ -2,27 +2,27 @@
 
 Paper Guide is a standalone PDF reading guide for Zotero 10. Select a provider and model in Zotero, generate an English or Simplified Chinese guide, and jump from each glossary term or quoted passage to its verified PDF page.
 
-论文导读是 Zotero 10 的独立插件。可在设置中选择服务商和 API 模型，在 PDF 旁生成中文或英文导读。正文保留论文中理论、变量、量表的原名和缩写，术语和短引文会按引用页核对。
+论文导读是 Zotero 10 的独立插件。可在设置中选择服务商和 API 模型，为当前 PDF 生成中文或英文导读，在阅读器右栏查看。正文保留论文中理论、变量、量表的原名和缩写，术语和短引文会按引用页核对。
 
 ## 开始使用
 
 1. 下载最新版 XPI。在 Zotero 的「工具 → 插件」中打开齿轮菜单，选择「从文件安装插件」。已安装 1.4.1 或更高公开版本可直接检查更新。[GitHub Releases](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)
-2. 打开「设置 → 论文导读 → AI 服务商与模型」。选择服务商、API 模型，以及该服务需要的地域或工作空间。密钥可保存在 Zotero 凭据管理器，也可在 PDF 右栏仅输入一次。各账户的密钥单独保存。
-3. 打开有文字层的本机 PDF，点击右侧朱红书签 →「生成导读」。选语言和物理页码，展开预览，确认服务商和模型，再点「发送并生成」。该操作会把所选文字发给你选择的服务商，费用计入你的 API 账户。OpenRouter 按所选模型将请求路由到模型托管方。
+2. 打开「设置 → 论文导读 → AI 服务商与模型」。选择服务商、API 模型，以及该服务需要的地域或工作空间。可以为这个账户保存 API 密钥，也可以在生成时输入仅供本次使用的密钥。
+3. 在 Zotero 标签页中打开有文字层的 PDF，点击右侧朱红书签 →「生成导读」，即可进入「设置 → 论文导读 → 为当前 PDF 生成导读」。核对文件名，选择导读语言和物理页码，展开预览，再点「发送并生成」。完成后回到 PDF 右栏阅读。该操作会把所选文字发给你选择的服务商，费用计入你的 API 账户。OpenRouter 按所选模型将请求路由到模型托管方。
 
 界面跟随系统语言。导读语言可逐篇更改，同一 PDF 的中英文版在本机分别保存。升级后仍可打开 1.5.0 在 Zotero 中生成的导读，也会沿用原先为 OpenAI 保存的密钥。支持最大 100 MiB 的本机 PDF；图片扫描件需先做 OCR。
 
 ## Getting started
 
 1. Install the XPI using **Tools → Plugins → Install Plugin From File…** or use **Check for Updates** if you have a public release from 1.4.1 onward. [Latest release](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)
-2. Under **Settings → Paper Guide → AI provider and model**, select your service, region if shown, and an API model. You can store a key for that account in Zotero’s credential store or supply a one-time key in the PDF reader.
-3. Open a local, text-based PDF and select the red bookmark → **Generate guide**. Choose English or Simplified Chinese and the range of physical PDF pages. Preview the selected text and instructions, then choose **Send and generate** to use your API account. OpenRouter routes requests to a host for your selected model.
+2. Under **Settings → Paper Guide → AI provider and model**, select your service, region if shown, and an API model. You can store a key for that account in Zotero’s credential store or supply a one-time key when preparing a guide.
+3. Open a local, text-based PDF in a Zotero tab. Its red bookmark → **Generate guide** opens **Settings → Paper Guide → Generate a guide for this PDF**. Check the filename, choose English or Simplified Chinese and the physical PDF pages, then preview the selected text and instructions. Choose **Send and generate** to use your API account. The finished guide appears in the PDF sidebar. OpenRouter routes requests to a host for your selected model.
 
 The interface follows the operating system’s language preferences. Each PDF can have both language versions saved on this device. Native 1.5.0 guides and the existing OpenAI credential work after upgrading.
 
 ## API 模型 / Model catalog
 
-以下是 1.6.0 内置的文本模型。实际可用范围由服务商、API 账户和地域决定。模型菜单支持自定义 ID。对提供目录接口的服务商，点击「刷新 API 模型列表」可读取最新列表，此操作只请求模型元数据。阿里云百炼需要所选地域的工作空间 ID。豆包也可以填写方舟控制台提供的推理接入点 ID。
+以下是当前版本内置的文本模型。实际可用范围由服务商、API 账户和地域决定。模型菜单支持自定义 ID。对提供目录接口的服务商，点击「刷新 API 模型列表」可读取最新列表，此操作只请求模型元数据。阿里云百炼需要所选地域的工作空间 ID。豆包也可以填写方舟控制台提供的推理接入点 ID。
 
 Included text models are listed below. Access depends on your API account and region. Choose **Enter a model ID…** for an additional model. Where supported, **Refresh API model list** retrieves the provider’s catalog without sending PDF text. Alibaba Cloud requires your regional workspace ID. Volcengine also accepts an inference endpoint ID.
 
