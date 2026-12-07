@@ -10,7 +10,9 @@ Paper Guide is a standalone PDF reading guide for Zotero 10. Select a provider a
 2. 打开「设置 → 论文导读 → 模型与密钥」。选择服务商、API 模型，以及该服务需要的地域或工作空间。为当前账户保存 API 密钥。
 3. 在 Zotero 标签页中打开有文字层的 PDF，点击右侧朱红书签，直接为这篇论文选择导读语言和页码范围。可选择整篇、阅读器当前页或自定义页码。「发送预览」可以逐页核对原文，模型指令可单独展开。准备好后点「发送并生成」。该操作会把所选文字发给你选择的服务商，费用计入你的 API 账户。OpenRouter 按所选模型将请求路由到模型托管方。
 
-在 PDF 右栏切换「导读」「术语」「阅读问题」。点击要点或术语旁的 PDF 页码即可跳回原文。有多个术语时，可以搜索原词或中文释义。
+右栏另有树状图标「思维导图」。可独立选择页码和语言并生成导图，展开分支查看概念关系，点击页码核对原文。导图与 AI 导读分别保存在本机。
+
+在 AI 导读中切换「导读」「术语」「阅读问题」。点击要点或术语旁的 PDF 页码即可跳回原文。有多个术语时，可以搜索原词或中文释义。
 
 界面跟随系统语言。导读语言可逐篇更改，同一 PDF 的中英文版在本机分别保存。升级后仍可打开 1.5.0 在 Zotero 中生成的导读，也会沿用原先为 OpenAI 保存的密钥。支持最大 100 MiB 的本机 PDF；图片扫描件需先做 OCR。
 
@@ -20,7 +22,9 @@ Paper Guide is a standalone PDF reading guide for Zotero 10. Select a provider a
 2. Under **Settings → Paper Guide → Models & keys**, select your service, region if shown, and an API model. Save the key for that account in Zotero’s credential store.
 3. Open a local, text-based PDF in a Zotero tab. Click the red bookmark in the right sidebar, choose English or Simplified Chinese, and select the entire PDF, current reader page or a custom range. Under **Request preview**, browse the selected text page by page and expand the model instructions if needed. Choose **Send and generate** to use your API account. The finished guide appears in the PDF sidebar. OpenRouter routes requests to a host for your selected model.
 
-In the sidebar, switch between **Guide**, **Terms** and **Questions**. Page links beside each finding and term take you to its source. For glossaries with multiple terms, search by the original spelling or its explanation.
+The separate **Mind Map** tree icon opens a map for the current PDF. Choose its pages and language, then generate. Expand branches and follow each concept back to its cited page. Maps and guides are saved separately.
+
+In **AI Guide**, switch between **Guide**, **Terms** and **Questions**. Page links beside each finding and term take you to its source. For glossaries with multiple terms, search by the original spelling or its explanation.
 
 The interface follows the operating system’s language preferences. Each PDF can have both language versions saved on this device. Native 1.5.0 guides and the existing OpenAI credential work after upgrading.
 
