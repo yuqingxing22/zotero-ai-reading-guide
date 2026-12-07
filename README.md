@@ -7,8 +7,8 @@ Paper Guide is a standalone PDF reading guide for Zotero 10. Select a provider a
 ## 开始使用
 
 1. 下载最新版 XPI。在 Zotero 的「工具 → 插件」中打开齿轮菜单，选择「从文件安装插件」。已安装 1.4.1 或更高公开版本可直接检查更新。[GitHub Releases](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)
-2. 打开「设置 → 论文导读 → 模型与密钥」。选择服务商、API 模型，以及该服务需要的地域或工作空间。可以为这个账户保存 API 密钥，也可以在生成时输入仅供本次使用的密钥。
-3. 在 Zotero 标签页中打开有文字层的 PDF，点击右侧朱红书签 →「生成导读」，即可进入「设置 → 论文导读 → 当前论文」。核对文件名，选择导读语言和页码范围。可选择整篇、阅读器当前页或自定义页码。「发送预览」可以逐页核对原文，模型指令可单独展开。准备好后点「发送并生成」。该操作会把所选文字发给你选择的服务商，费用计入你的 API 账户。OpenRouter 按所选模型将请求路由到模型托管方。
+2. 打开「设置 → 论文导读 → 模型与密钥」。选择服务商、API 模型，以及该服务需要的地域或工作空间。为当前账户保存 API 密钥。
+3. 在 Zotero 标签页中打开有文字层的 PDF，点击右侧朱红书签，直接为这篇论文选择导读语言和页码范围。可选择整篇、阅读器当前页或自定义页码。「发送预览」可以逐页核对原文，模型指令可单独展开。准备好后点「发送并生成」。该操作会把所选文字发给你选择的服务商，费用计入你的 API 账户。OpenRouter 按所选模型将请求路由到模型托管方。
 
 在 PDF 右栏切换「导读」「术语」「阅读问题」。点击要点或术语旁的 PDF 页码即可跳回原文。有多个术语时，可以搜索原词或中文释义。
 
@@ -17,8 +17,8 @@ Paper Guide is a standalone PDF reading guide for Zotero 10. Select a provider a
 ## Getting started
 
 1. Install the XPI using **Tools → Plugins → Install Plugin From File…** or use **Check for Updates** if you have a public release from 1.4.1 onward. [Latest release](https://github.com/yuqingxing22/zotero-ai-reading-guide/releases/latest)
-2. Under **Settings → Paper Guide → Models & keys**, select your service, region if shown, and an API model. You can store a key for that account in Zotero’s credential store or supply a one-time key when preparing a guide.
-3. Open a local, text-based PDF in a Zotero tab. Its red bookmark → **Generate guide** opens **Settings → Paper Guide → Current PDF**. Check the filename, choose English or Simplified Chinese, and select the entire PDF, current reader page or a custom range. Under **Request preview**, browse the selected text page by page and expand the model instructions if needed. Choose **Send and generate** to use your API account. The finished guide appears in the PDF sidebar. OpenRouter routes requests to a host for your selected model.
+2. Under **Settings → Paper Guide → Models & keys**, select your service, region if shown, and an API model. Save the key for that account in Zotero’s credential store.
+3. Open a local, text-based PDF in a Zotero tab. Click the red bookmark in the right sidebar, choose English or Simplified Chinese, and select the entire PDF, current reader page or a custom range. Under **Request preview**, browse the selected text page by page and expand the model instructions if needed. Choose **Send and generate** to use your API account. The finished guide appears in the PDF sidebar. OpenRouter routes requests to a host for your selected model.
 
 In the sidebar, switch between **Guide**, **Terms** and **Questions**. Page links beside each finding and term take you to its source. For glossaries with multiple terms, search by the original spelling or its explanation.
 
